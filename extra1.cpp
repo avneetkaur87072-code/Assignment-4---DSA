@@ -5,7 +5,7 @@ using namespace std;
 void generateBinary(int n) {
     queue<string> q;
 
-    // Start with "1"
+    // Start with 1
     q.push("1");
 
     for (int i = 1; i <= n; i++) {
@@ -29,4 +29,5 @@ int main() {
 
     return 0;
 }
+
 
