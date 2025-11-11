@@ -4,32 +4,22 @@
 #include<unordered_map>
 using namespace std;
 
-void firstNonRepeating(string s){
-	unordered_map<char, int> count;
-	queue<char> q;
+
+int firstNonRepeating(string s){
+	unordered_map<char, int> m;
+	queue<int> q;
 	string ans = "";
 	
-	for(int i=0; i<s.length(); i++){
-		char ch = s[i];
-		count[ch]++;
-		
-		q.push(ch);
-		
-		while(!q.empty()){
-			if(count[q.front()] > 1){ // repeating char
-				q.pop();
-			}
-			else {  // non repeating 
-				ans.push_back(ch);
-				break;
-			}
-		}	
-		if(q.empty()){  // q is empty and every char is repeating
-			ans.push_back('#');
+	for(int i=0; i<s.size(); i++){
+		if(m.find(s[i]) == m.end()){
+			q.push(i);
+		}
+		m[s[i]]++;
+		while(!q.empty() && m[s[q.front()]] > 1){
+			q.pop();
 		}
 	}
-	
-	cout << "Answer : " << ans << endl;
+	return q.empty() ? -1 : q.front();
 	
 }
 
@@ -38,9 +28,12 @@ int main(){
 	cout << "Enter the string : ";
 	cin >> s;
 	
-	firstNonRepeating(s);
+	int index  = firstNonRepeating(s);
+	if(index == -1) cout << "no no repeating char found";
+	else cout << "first non repeating char " << s[index] << endl;
 	
 	
 	return 0;
 }
+
 
