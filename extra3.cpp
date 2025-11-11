@@ -13,7 +13,6 @@ bool checkSorted(queue<int> &q) {
         q.pop();
 
         if (front == expected) {
-            // send directly to output
             expected++;
         }
         else {
@@ -51,4 +50,5 @@ int main() {
 
     return 0;
 }
+
 
