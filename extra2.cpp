@@ -2,7 +2,7 @@
 #include <queue>
 using namespace std;
 
-// Function to find index of minimum element in unsorted part
+//to find index of minimum element in unsorted part
 int minIndex(queue<int> &q, int sortedIndex) {
     int min_index = -1;
     int min_val = INT_MAX;
@@ -22,7 +22,7 @@ int minIndex(queue<int> &q, int sortedIndex) {
     return min_index;
 }
 
-// Function to move minimum element to the rear
+//to move minimum element to the rear
 void insertMinToRear(queue<int> &q, int min_index) {
     int min_val;
     int n = q.size();
@@ -41,7 +41,6 @@ void insertMinToRear(queue<int> &q, int min_index) {
     q.push(min_val);
 }
 
-// Function to sort queue
 void sortQueue(queue<int> &q) {
     int n = q.size();
     for (int i = 1; i <= n; i++) {
@@ -75,4 +74,5 @@ int main() {
 
     return 0;
 }
+
 
