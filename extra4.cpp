@@ -46,7 +46,8 @@ int main() {
     vector<int> students = {1, 1, 1, 0, 0};
     vector<int> sandwiches = {0, 1, 0, 1, 0};
     
-    cout << countStudents(students, sandwiches) << endl;  // Output: 0
+    cout << countStudents(students, sandwiches) << endl;  
     return 0;
 }
+
 
